@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "WebForm Autofill Assistant",
+  "version": "1.0.0",
+  "description": "Preenche formulários web corporativos a partir da fila do Dashboard local.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8012/*", "http://localhost:8012/*"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

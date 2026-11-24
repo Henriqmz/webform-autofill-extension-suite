@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Portal Simulador de Cadastro Corporativo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1.5rem; background: #f8fafc; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input { width: 100%; padding: .6rem; margin-top: .25rem; box-sizing: border-box; }
+    button { margin-top: 1.5rem; padding: .75rem 1.25rem; background: #0284c7; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Portal Simulador — Cadastro de Fornecedor</h1>
+  <form onsubmit="event.preventDefault(); alert('Formulário enviado com sucesso!');">
+    <label>Razão Social<input id="company_name" required /></label>
+    <label>CNPJ / Tax ID<input id="tax_id" required /></label>
+    <label>E-mail do Contato<input id="contact_email" type="email" required /></label>
+    <label>Categoria<input id="category" required /></label>
+    <button type="submit">Protocolar Cadastro</button>
+  </form>
+</body>
+</html>
