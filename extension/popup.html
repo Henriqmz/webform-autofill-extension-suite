@@ -3,18 +3,65 @@
 <head>
   <meta charset="utf-8" />
   <style>
-    body { font-family: system-ui, sans-serif; width: 280px; padding: 12px; background: #0f172a; color: #e2e8f0; }
-    h3 { margin: 0 0 8px; color: #38bdf8; font-size: 15px; }
-    select, button { width: 100%; padding: 8px; margin-top: 8px; border-radius: 6px; border: 1px solid #334155; }
-    button { background: #38bdf8; color: #0f172a; font-weight: 700; border: 0; cursor: pointer; }
-    #status { font-size: 12px; margin-top: 8px; color: #94a3b8; }
+    :root {
+      --bg: #050a0f;
+      --surface: #111b24;
+      --text: #f0f7fc;
+      --muted: #9ab3c8;
+      --accent: #d4f1ff;
+      --accent-ink: #050a0f;
+      --border: rgba(212, 241, 255, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 310px;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .logo {
+      width: 26px; height: 26px; border-radius: 7px; background: var(--accent);
+      color: var(--accent-ink); display: grid; place-items: center; font-weight: 900; font-size: 11px;
+    }
+    h3 { margin: 0; font-size: 14px; font-weight: 800; }
+    .sub { font-size: 11px; color: var(--muted); }
+    select, input {
+      width: 100%; padding: 8px 10px; margin-top: 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px;
+    }
+    .preview {
+      margin-top: 9px; padding: 9px 10px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.45;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; color: var(--muted); font-size: 11px; }
+    button {
+      width: 100%; padding: 9px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 12px; cursor: pointer; background: var(--surface); color: var(--text);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    #status { font-size: 11.5px; margin-top: 9px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <h3>WebForm Autofill</h3>
+  <div class="head">
+    <span class="logo">WF</span>
+    <div>
+      <h3>WebForm Autofill MV3</h3>
+      <div class="sub">Fila sincronizada · 127.0.0.1:8012</div>
+    </div>
+  </div>
+
   <select id="packageSelect"></select>
-  <button id="fillBtn">Preencher Formulário</button>
-  <div id="status">Carregando fila...</div>
+  <div id="pkgPreview" class="preview">Selecione um pacote acima.</div>
+
+  <button id="fillBtn" class="btn-primary">⚡ Preencher Formulário na Aba</button>
+  <input id="protocolInput" placeholder="Protocolo gerado (ex.: PROT-2026-88)" />
+  <button id="syncProtoBtn">✓ Gravar Protocolo no CRM</button>
+
+  <div id="status">Conectando à API local...</div>
   <script src="popup.js"></script>
 </body>
 </html>

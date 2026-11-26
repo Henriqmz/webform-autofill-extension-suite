@@ -1,5 +1,7 @@
 # WebForm Autofill Suite (Extensão Chrome MV3 + Dashboard + Simulador)
 
+![Interface WebForm Autofill Suite](docs/preview.png)
+
 Suíte full-stack para **preenchimento assistido de formulários web corporativos**, composta por:
 1. **Extensão Chrome/Edge (Manifest V3)** em `extension/` que consulta a fila de envios do Dashboard e preenche campos do formulário na aba ativa com um clique (com eventos `input`/`change` compatíveis com React/Angular/Vue).
 2. **Dashboard API (`dashboard/`)** em FastAPI + SQLite para gerenciar pacotes de cadastro, status (`PENDING`, `FILLED`, `SUBMITTED`) e sincronização de protocolos com o CRM.

@@ -1,23 +1,273 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <title>Portal Simulador de Cadastro Corporativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Simulador — Homologação Corporativa de Fornecedores</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1.5rem; background: #f8fafc; }
-    label { display: block; margin-top: 1rem; font-weight: 600; }
-    input { width: 100%; padding: .6rem; margin-top: .25rem; box-sizing: border-box; }
-    button { margin-top: 1.5rem; padding: .75rem 1.25rem; background: #0284c7; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    :root, [data-theme="dark"] {
+      --bg: #050a0f;
+      --surface: #0b1219;
+      --surface-2: #111b24;
+      --surface-hover: #172430;
+      --text: #f0f7fc;
+      --muted: #9ab3c8;
+      --accent: #d4f1ff;
+      --accent-ink: #050a0f;
+      --accent-soft: rgba(212, 241, 255, 0.12);
+      --accent-border: rgba(212, 241, 255, 0.35);
+      --border: rgba(212, 241, 255, 0.14);
+      --ok-bg: rgba(52, 211, 153, 0.14);
+      --ok-text: #6ee7b7;
+      --ok-border: rgba(110, 231, 183, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f0f7fc;
+      --surface: #ffffff;
+      --surface-2: #e3eef6;
+      --surface-hover: #d5e5f1;
+      --text: #050a0f;
+      --muted: #395064;
+      --accent: #050a0f;
+      --accent-ink: #f0f7fc;
+      --accent-soft: rgba(5, 10, 15, 0.08);
+      --accent-border: rgba(5, 10, 15, 0.3);
+      --border: rgba(5, 10, 15, 0.14);
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .topbar {
+      padding: 16px max(24px, calc((100% - 920px) / 2));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 0.65rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.56rem 1rem; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font: inherit; font-size: 0.83rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .wrap {
+      width: min(920px, calc(100% - 40px));
+      margin: 30px auto 48px;
+      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 22px; align-items: start;
+    }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 15px; padding: 1.4rem;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.32rem; }
+    p.desc { margin: 0 0 1.2rem; font-size: 0.86rem; color: var(--muted); }
+    .field { margin-bottom: 0.95rem; }
+    label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    input {
+      width: 100%; padding: 0.65rem 0.85rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input.autofilled {
+      border-color: var(--ok-border);
+      box-shadow: 0 0 0 2px var(--ok-bg);
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--muted); }
+    .result-box {
+      margin-top: 1rem; padding: 0.95rem 1.1rem; border-radius: 11px;
+      background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); font-size: 0.86rem;
+    }
+    .event-log {
+      list-style: none; padding: 0; margin: 0.75rem 0 0; font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem; color: var(--muted); max-height: 220px; overflow-y: auto;
+    }
+    .event-log li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <h1>Portal Simulador — Cadastro de Fornecedor</h1>
-  <form onsubmit="event.preventDefault(); alert('Formulário enviado com sucesso!');">
-    <label>Razão Social<input id="company_name" required /></label>
-    <label>CNPJ / Tax ID<input id="tax_id" required /></label>
-    <label>E-mail do Contato<input id="contact_email" type="email" required /></label>
-    <label>Categoria<input id="category" required /></label>
-    <button type="submit">Protocolar Cadastro</button>
-  </form>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Portal Externo Simulador · Homologação B2B</div>
+    <div style="display:flex;gap:0.5rem">
+      <button id="themeToggle" class="btn" type="button" style="border-radius:999px">
+        <span id="themeIcon">☀</span> <span id="themeLabel">Modo Claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="eyebrow">Formulário Alvo DOM</div>
+      <h1>Cadastro de Fornecedor Homologado</h1>
+      <p class="desc">Use a extensão Chrome MV3 (ou o seletor de teste ao lado) para preencher automaticamente os campos abaixo com disparo real de eventos <code>input</code> e <code>change</code>.</p>
+
+      <form id="portalForm">
+        <div class="field">
+          <label><span>Razão Social</span><span class="mono">#company_name</span></label>
+          <input id="company_name" placeholder="Aguardando preenchimento..." required />
+        </div>
+        <div class="field">
+          <label><span>CNPJ / Tax ID</span><span class="mono">#tax_id</span></label>
+          <input id="tax_id" placeholder="00.000.000/0001-00" required />
+        </div>
+        <div class="field">
+          <label><span>E-mail do Contato</span><span class="mono">#contact_email</span></label>
+          <input id="contact_email" type="email" placeholder="contato@empresa.com" required />
+        </div>
+        <div class="field">
+          <label><span>Categoria</span><span class="mono">#category</span></label>
+          <input id="category" placeholder="Ex.: Tecnologia / Logística" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.4rem">Protocolar Cadastro e Gerar Recibo</button>
+      </form>
+      <div id="receiptArea"></div>
+    </section>
+
+    <aside class="card">
+      <div class="eyebrow">Simulador Integrado</div>
+      <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Testar sem instalar extensão</h2>
+      <p class="desc">Conectado em <code>http://127.0.0.1:8012</code>: escolha um pacote da fila para simular a injeção DOM da extensão em 1 clique.</p>
+      <select id="demoPkgSelect" style="width:100%;padding:0.6rem;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:0.65rem"></select>
+      <button id="simulateExtBtn" type="button" class="btn btn-primary" style="width:100%">⚡ Simular Autofill da Extensão</button>
+
+      <h3 style="margin:1.3rem 0 0.25rem;font-size:0.88rem">Inspector de Eventos DOM</h3>
+      <ul id="domLog" class="event-log">
+        <li>Aguardando eventos input/change...</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    const API_BASE = window.location.origin.startsWith("http") ? window.location.origin : "http://127.0.0.1:8012";
+    const root = document.documentElement;
+    function applyTheme(t) {
+      root.setAttribute("data-theme", t);
+      localStorage.setItem("wf-theme", t);
+      document.getElementById("themeIcon").textContent = t === "light" ? "☾" : "☀";
+      document.getElementById("themeLabel").textContent = t === "light" ? "Modo Escuro" : "Modo Claro";
+    }
+    applyTheme(localStorage.getItem("wf-theme") || "dark");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    const logBox = document.getElementById("domLog");
+    let firstLog = true;
+    function pushLog(text) {
+      if (firstLog) { logBox.innerHTML = ""; firstLog = false; }
+      const li = document.createElement("li");
+      li.textContent = `[${new Date().toLocaleTimeString("pt-BR")}] ${text}`;
+      logBox.prepend(li);
+    }
+
+    ["company_name", "tax_id", "contact_email", "category"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("change", () => {
+        el.classList.add("autofilled");
+        pushLog(`#${id} preenchido -> "${el.value}"`);
+      });
+    });
+
+    let demoPackages = [];
+    async function loadDemoPackages() {
+      const sel = document.getElementById("demoPkgSelect");
+      try {
+        const resp = await fetch(`${API_BASE}/api/packages`);
+        demoPackages = await resp.json();
+        sel.innerHTML = "";
+        demoPackages.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = `${p.id} — ${p.company_name}`;
+          sel.appendChild(opt);
+        });
+        const urlPkg = new URLSearchParams(window.location.search).get("pkg");
+        if (urlPkg && demoPackages.some((x) => x.id === urlPkg)) {
+          sel.value = urlPkg;
+        }
+      } catch {
+        sel.innerHTML = "<option value=''>API local offline (modo estático)</option>";
+      }
+    }
+
+    document.getElementById("simulateExtBtn").addEventListener("click", async () => {
+      const id = document.getElementById("demoPkgSelect").value;
+      const chosen = demoPackages.find((p) => p.id === id) || {
+        id: "PKG-DEMO",
+        company_name: "Acme Logística Ltda",
+        tax_id: "12.345.678/0001-90",
+        contact_email: "ops@acme-demo.example",
+        category: "Logística",
+      };
+      window.__autofilledPackageId = chosen.id;
+      const map = {
+        company_name: chosen.company_name,
+        tax_id: chosen.tax_id,
+        contact_email: chosen.contact_email,
+        category: chosen.category,
+      };
+      Object.entries(map).forEach(([fieldId, val]) => {
+        const el = document.getElementById(fieldId);
+        el.value = val;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      if (chosen.id !== "PKG-DEMO") {
+        try {
+          await fetch(`${API_BASE}/api/packages/${chosen.id}/status`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "FILLED" }),
+          });
+          pushLog(`API sincronizada: ${chosen.id} -> FILLED`);
+        } catch {}
+      }
+    });
+
+    document.getElementById("portalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const proto = `PROT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const pkgId = window.__autofilledPackageId || document.getElementById("demoPkgSelect").value;
+      let syncNote = "";
+      if (pkgId) {
+        try {
+          const r = await fetch(`${API_BASE}/api/packages/${pkgId}/status`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "SUBMITTED", protocol_number: proto }),
+          });
+          if (r.ok) {
+            syncNote = `<br />Sincronizado automaticamente com o Dashboard (${pkgId} → SUBMITTED).`;
+            pushLog(`Protocolo ${proto} gravado no pacote ${pkgId}`);
+          }
+        } catch {}
+      }
+      document.getElementById("receiptArea").innerHTML = `
+        <div class="result-box">
+          <strong>✓ Homologação protocolada com sucesso!</strong><br />
+          Protocolo gerado: <span class="mono" style="color:inherit;font-weight:700">${proto}</span>
+          ${syncNote}
+        </div>
+      `;
+    });
+
+    loadDemoPackages();
+  </script>
 </body>
 </html>
